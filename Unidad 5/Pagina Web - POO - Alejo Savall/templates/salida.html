@@ -1,0 +1,25 @@
+{% extends "base_template.html" %}
+{% block title %}Registro de salida{% endblock %}
+{% block content %}
+<!DOCTYPE html>
+<html>
+    <body>
+        <div class="salida">
+        <h1>Registro de salida</h1>
+        <form action="/salida" method ="POST">
+            <label for="legajo">Legajo</label><br>
+            <input type="number" name="legajo" placeholder="1234"/><br>
+            <br>        
+            <label for="dni">DNI (Ultimos 4 digitos)</label><br>
+            <input type="number" name="dni" placeholder="3870"/><br>
+            <br>
+            <button type="submit">Registrar salida</button>
+            <br><br>
+        </form>
+        </div>
+        <div class="boton">
+            <a href="{{ url_for('inicio') }}"><button>Atras</button></a>
+        </div>
+    </body>
+</html>
+{% endblock %}

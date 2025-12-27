@@ -1,0 +1,27 @@
+{% extends "base_template.html" %}
+{% block title %}Registros de horarios{% endblock %}
+{% block content %}
+<!DOCTYPE html>
+<html>
+<head><title>Confirmar Salida</title></head>
+<body>
+  <h2>Confirmar salida</h2>
+  <p>Trabajador: {{ traba.nombre }} {{ traba.apellido }}</p>
+  <p>Dependencia: 
+    {% if entrada.dependencia == 'D01' %}
+      Edificio Central
+    {% elif entrada.dependencia == 'D02' %}
+      Talleres
+    {% elif entrada.dependencia == 'D03' %}
+      Centro Deportivo
+    {% else %}
+      {{ entrada.dependencia }}
+    {% endif %}
+  </p>
+  <form method="POST" action="/confirmacion">
+    <input type="hidden" name="idRegHor" value="{{ entrada.id }}">
+    <button type="submit">Confirmar salida</button>
+  </form>
+</body>
+</html>
+{% endblock %}

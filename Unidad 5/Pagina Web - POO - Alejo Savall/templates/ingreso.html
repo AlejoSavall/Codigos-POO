@@ -1,0 +1,32 @@
+{% extends "base_template.html" %}
+{% block title %}Registro de entrada{% endblock %}
+{% block content %}
+<!DOCTYPE html>
+<html>
+    <body>
+        <div class="ingreso">   
+        <h1>Registro de entrada</h1>
+        <form action="/ingreso" method ="POST">
+            <label for="legajo">Legajo</label><br>
+            <input type="number" name="legajo" placeholder="1234"/><br>
+            <br>
+            <label for="dni">DNI (Ultimos 4 digitos)</label><br>
+            <input type="number" name="dni" placeholder="3870"/><br>
+            <br>
+            <label for="dependencia">Dependecia</label><br>
+            <select name="dependencia">
+                <option hidden>Seleccione una dependecia</option>
+                <option value="D01">Edificio Central</option>
+                <option value="D02">Talleres</option>
+                <option value="D03">Centro Deportivo</option>
+            </select><br><br>
+            <button type="submit">Registrar entrada</button>
+            <br><br>
+        </form>
+        </div>
+        <div class="boton">
+            <a href="{{ url_for('inicio') }}"><button>Atras</button></a>
+        </div>
+    </body>
+</html>
+{% endblock %}

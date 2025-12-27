@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <title>{% block title %}{% endblock %}</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    </head>
+    <body>
+        <header class=encabezado>
+            <div class="logo img">
+                <a href="{{ url_for('inicio') }}"><img src="{{ url_for('static', filename='imagenes/logo.png') }}"></a> 
+                
+            </div>
+            <div class="nom">
+                <a href="{{ url_for('inicio') }}"><p>ZION</p></a>
+            </div>
+        </header>
+        {% block content %}{% endblock %}	
+    </body>
+</html>

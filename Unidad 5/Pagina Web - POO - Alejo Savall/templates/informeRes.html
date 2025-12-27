@@ -1,0 +1,39 @@
+{% extends "base_template.html" %}
+{% block title %}Registros de horarios{% endblock %}
+{% block content %}
+<!DOCTYPE html>
+<html>
+<head><title>Resultado de Informe</title></head>
+<body>
+    <h2>Registros del trabajador {{traba.nombre}} {{traba.apellido}}</h2>
+          <hr/>
+      <div class="informe">
+    {%if registroH %}
+        <table>
+         <thead>
+            <tr>
+               <th>Fecha</th>
+               <th>Hora de entrada</th>  
+               <th>Hora de salida</th>      
+               <th>Dependencia</th>        
+            </tr>
+         </thead>
+         <tbody>
+            {% for reg in registroH %}
+               <tr>
+                  <td>{{reg.fecha}}</td>
+                  <td>{{reg.horaentrada.strftime('%H:%M:%S') if reg.horaentrada else "Hora no registrada"}}</td>
+				  <td>{{reg.horasalida.strftime('%H:%M:%S') if reg.horasalida else "Hora no registrada"}}</td> 
+                  <td>{{reg.dependencia}}</td>
+               </tr>
+            {% endfor %}
+         </tbody>
+      </table>
+    {% else %}
+        <p>No se encontraron registros en el periodo indicado</p>
+    {% endif %}
+      <br><br>
+      </div>
+</body>
+</html>
+{% endblock %}

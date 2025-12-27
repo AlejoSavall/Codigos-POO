@@ -1,0 +1,12 @@
+{% extends "base_template.html" %}
+{% block title %}Menu{% endblock %}
+{% block content %}
+    <div class="menu1">
+        <h1>¿Que desea hacer?</h1>
+    </div>
+    <div class="inicio">
+        <ul><a href="{{ url_for('ingreso') }}">Registrar ingreso</a></ul>
+        <ul><a href="{{ url_for('salida') }}">Registrar salida</a></ul>
+        <ul><a href="{{ url_for('informe') }}">Consultar Registros</a></ul>
+    </div>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base_template.html" %}
+{% block title %}Registros de horarios{% endblock %}
+{% block content %}
+<!DOCTYPE html>
+<html>
+    <body>
+        <div class="informe">
+        <h1>Registros de horarios</h1>
+        <form action="/informe" method ="POST">
+            <label for="legajo">Legajo</label><br>
+            <input type="number" name="legajo" placeholder="1234"/><br><br>
+            <br>
+            <label for="dni">DNI (Ultimos 4 digitos)</label><br>
+            <input type="number" name="dni" placeholder="3870"/><br><br>
+            <br>
+            <label for="fechaI">Fecha de inicio</label><br>
+            <input type="date" name="fechaI" max="{{ date.today() }}"/><br><br>
+            <br>
+            <label for="fechaF">Fecha de fin</label><br>
+            <input type="date" name="fechaF" max="{{ date.today() }}"/><br><br>
+            <br>
+            <button type="submit">Consultar</button>
+            <br><br>
+        </form>
+        <div class="boton">
+            <a href="{{ url_for('inicio') }}"><button>Atras</button></a>
+        </div>
+    </body>
+</html>
+{% endblock %}
